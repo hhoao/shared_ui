@@ -131,6 +131,16 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Find in chat'), findsOneWidget);
+
+    // Extra items must be appended AFTER the built-in selection items.
+    final labels = tester
+        .widgetList<TpActionMenuItem>(find.byType(TpActionMenuItem))
+        .map((item) => item.label)
+        .toList();
+    expect(labels, contains('Find in chat'));
+    expect(labels.indexOf('Find in chat'), greaterThan(0));
+    expect(labels.last, 'Find in chat');
+
     await tester.tap(find.text('Find in chat'));
     await tester.pumpAndSettle();
     expect(invoked, 1);
