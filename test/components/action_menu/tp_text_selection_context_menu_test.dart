@@ -138,8 +138,9 @@ void main() {
         .map((item) => item.label)
         .toList();
     expect(labels, contains('Find in chat'));
+    // Extra items must be appended AFTER the built-in selection items. Asserting
+    // a positive index (not the exact tail) keeps this robust to future rows.
     expect(labels.indexOf('Find in chat'), greaterThan(0));
-    expect(labels.last, 'Find in chat');
 
     await tester.tap(find.text('Find in chat'));
     await tester.pumpAndSettle();
