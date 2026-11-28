@@ -91,4 +91,51 @@ void main() {
     expect(isTpActionMenuOpen, isTrue);
     expect(find.byType(TpActionMenuItem), findsWidgets);
   });
+
+  testWidgets('SelectionArea context menu appends extraItems', (tester) async {
+    var invoked = 0;
+    await tester.pumpWidget(
+      wrap(
+        SelectionArea(
+          contextMenuBuilder: (context, state) =>
+              buildTpSelectionAreaContextMenu(
+                context,
+                state,
+                extraItems: [
+                  TpActionMenuSpec.item(
+                    icon: Icons.search,
+                    label: 'Find in chat',
+                    onAction: () => invoked++,
+                  ),
+                ],
+              ),
+          child: const Padding(
+            padding: EdgeInsets.all(24),
+            child: Text('the quick brown fox jumps over the lazy dog'),
+          ),
+        ),
+      ),
+    );
+
+    final text = find.text('the quick brown fox jumps over the lazy dog');
+    await tester.longPress(text);
+    await tester.pumpAndSettle();
+
+    final center = tester.getCenter(text);
+    final gesture = await tester.startGesture(
+      center,
+      buttons: kSecondaryMouseButton,
+    );
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Find in chat'), findsOneWidget);
+    await tester.tap(find.text('Find in chat'));
+    await tester.pumpAndSettle();
+    expect(invoked, 1);
+
+    dismissTpActionMenuIfOpen();
+    await tester.pumpAndSettle();
+  });
 }

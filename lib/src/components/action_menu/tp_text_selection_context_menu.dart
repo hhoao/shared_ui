@@ -12,12 +12,14 @@ import 'tp_action_menu.dart';
 /// toolbar.
 Widget buildTpTextFieldContextMenu(
   BuildContext context,
-  EditableTextState editableTextState,
-) {
+  EditableTextState editableTextState, {
+  List<TpActionMenuSpec> extraItems = const <TpActionMenuSpec>[],
+}) {
   return buildTpTextSelectionContextMenu(
     items: editableTextState.contextMenuButtonItems,
     anchor: editableTextState.contextMenuAnchors.primaryAnchor,
     hideToolbar: editableTextState.hideToolbar,
+    extraItems: extraItems,
   );
 }
 
@@ -27,12 +29,14 @@ Widget buildTpTextFieldContextMenu(
 /// text actions render as the Tp action menu instead of the platform toolbar.
 Widget buildTpSelectionAreaContextMenu(
   BuildContext context,
-  SelectableRegionState selectableRegionState,
-) {
+  SelectableRegionState selectableRegionState, {
+  List<TpActionMenuSpec> extraItems = const <TpActionMenuSpec>[],
+}) {
   return buildTpTextSelectionContextMenu(
     items: selectableRegionState.contextMenuButtonItems,
     anchor: selectableRegionState.contextMenuAnchors.primaryAnchor,
     hideToolbar: selectableRegionState.hideToolbar,
+    extraItems: extraItems,
   );
 }
 
@@ -43,11 +47,13 @@ Widget buildTpTextSelectionContextMenu({
   required List<ContextMenuButtonItem> items,
   required Offset anchor,
   required VoidCallback hideToolbar,
+  List<TpActionMenuSpec> extraItems = const <TpActionMenuSpec>[],
 }) {
   return _TpTextSelectionContextMenu(
     items: items,
     anchor: anchor,
     hideToolbar: hideToolbar,
+    extraItems: extraItems,
   );
 }
 
@@ -59,11 +65,13 @@ class _TpTextSelectionContextMenu extends StatefulWidget {
     required this.items,
     required this.anchor,
     required this.hideToolbar,
+    required this.extraItems,
   });
 
   final List<ContextMenuButtonItem> items;
   final Offset anchor;
   final VoidCallback hideToolbar;
+  final List<TpActionMenuSpec> extraItems;
 
   @override
   State<_TpTextSelectionContextMenu> createState() =>
@@ -86,7 +94,7 @@ class _TpTextSelectionContextMenuState
 
   Future<void> _openMenu() async {
     final items = widget.items;
-    if (items.isEmpty) {
+    if (items.isEmpty && widget.extraItems.isEmpty) {
       widget.hideToolbar();
       return;
     }
@@ -98,6 +106,7 @@ class _TpTextSelectionContextMenuState
           label: item.label ?? _contextMenuFallbackLabel(context, item.type),
           onAction: () => item.onPressed?.call(),
         ),
+      ...widget.extraItems,
     ];
 
     await showTpActionMenuFromSpecs<void>(
