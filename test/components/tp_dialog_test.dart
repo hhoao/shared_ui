@@ -61,4 +61,41 @@ void main() {
     expect(pressed, 1);
     expect(find.text('Confirm'), findsNothing);
   });
+
+  testWidgets('TpDialog forwards alignment and insetPadding', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => const TpDialog(
+                  alignment: Alignment.topCenter,
+                  insetPadding: EdgeInsets.only(
+                    top: 72,
+                    left: 24,
+                    right: 24,
+                    bottom: 24,
+                  ),
+                  child: SizedBox(height: 120, child: Text('Palette')),
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    final dialog = tester.widget<Dialog>(find.byType(Dialog));
+    expect(dialog.alignment, Alignment.topCenter);
+    expect(
+      dialog.insetPadding,
+      const EdgeInsets.only(top: 72, left: 24, right: 24, bottom: 24),
+    );
+  });
 }

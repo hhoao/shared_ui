@@ -21,6 +21,8 @@ class TpDialog extends StatelessWidget {
     this.scrollable = false,
     this.backgroundColor,
     this.showBorder = false,
+    this.alignment,
+    this.insetPadding,
   });
 
   /// The dialog body. Typically a [Column] starting with a [TpDialogHeader].
@@ -47,6 +49,14 @@ class TpDialog extends StatelessWidget {
   /// Draws an [outlineVariant] border around the dialog shell.
   final bool showBorder;
 
+  /// Positions the card within the route. Defaults to the route's center.
+  /// Use [Alignment.topCenter] for palette-style dialogs.
+  final AlignmentGeometry? alignment;
+
+  /// Space between the card and the screen edges. Defaults to the route's
+  /// inset padding (dialog theme).
+  final EdgeInsets? insetPadding;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -57,6 +67,8 @@ class TpDialog extends StatelessWidget {
         : Padding(padding: padding, child: child);
 
     return Dialog(
+      alignment: alignment,
+      insetPadding: insetPadding,
       backgroundColor: backgroundColor ?? cs.surfaceContainer,
       shape: showBorder
           ? dialogTheme.shape().copyWith(
@@ -264,10 +276,7 @@ class TpDialogHeader extends StatelessWidget {
                 style: titleStyle,
               ),
             ),
-            if (trailing != null) ...[
-              trailing!,
-              SizedBox(width: spacing.xs),
-            ],
+            if (trailing != null) ...[trailing!, SizedBox(width: spacing.xs)],
             TpIconButton(
               icon: Icons.close_rounded,
               tooltip: tooltip,
