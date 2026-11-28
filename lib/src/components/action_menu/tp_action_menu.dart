@@ -395,6 +395,7 @@ class TpActionMenuAnchor extends StatefulWidget {
     this.fixedPanelWidth,
     this.padding,
     this.closeOnTapOutside = true,
+    this.transitionDuration,
   });
 
   final Widget child;
@@ -411,6 +412,7 @@ class TpActionMenuAnchor extends StatefulWidget {
   final double? fixedPanelWidth;
   final EdgeInsetsGeometry? padding;
   final bool closeOnTapOutside;
+  final Duration? transitionDuration;
 
   @override
   State<TpActionMenuAnchor> createState() => _TpActionMenuAnchorState();
@@ -481,6 +483,7 @@ class _TpActionMenuAnchorState extends State<TpActionMenuAnchor> {
       decoration: TpActionMenuMetrics.panelDecoration(context),
       panelWidth: widget.fixedPanelWidth,
       padding: widget.padding ?? TpActionMenuMetrics.panelPadding,
+      transitionDuration: widget.transitionDuration,
       popover: (ctx) {
         final panel = widget.popoverBuilder(ctx, _menuController);
         if (widget.fixedPanelWidth != null) return panel;
