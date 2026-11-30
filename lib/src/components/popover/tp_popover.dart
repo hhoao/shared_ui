@@ -20,6 +20,7 @@ class TpPopover extends StatefulWidget {
     required this.popover,
     required this.controller,
     this.closeOnTapOutside = true,
+    this.onClosed,
     this.anchor,
     this.padding,
     this.decoration,
@@ -36,6 +37,7 @@ class TpPopover extends StatefulWidget {
   final WidgetBuilder popover;
   final TpPopoverController controller;
   final bool closeOnTapOutside;
+  final VoidCallback? onClosed;
   final TpAnchorBase? anchor;
   final EdgeInsetsGeometry? padding;
   final BoxDecoration? decoration;
@@ -179,6 +181,7 @@ class _TpPopoverState extends State<TpPopover> {
             transitionDuration: transitionDuration,
             transitionCurve: widget.transitionCurve,
             capHeightToAnchorSide: widget.capHeightToAnchorSide,
+            onHidden: widget.onClosed,
             portalBuilder: (_) => panel,
             child: widget.child,
           ),

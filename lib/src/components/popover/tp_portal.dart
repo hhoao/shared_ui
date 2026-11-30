@@ -11,6 +11,7 @@ class TpPortal extends StatefulWidget {
     required this.portalBuilder,
     required this.visible,
     required this.anchor,
+    this.onHidden,
     this.transitionDuration = const Duration(milliseconds: 160),
     this.transitionCurve = Curves.easeOutCubic,
     this.capHeightToAnchorSide = false,
@@ -20,6 +21,7 @@ class TpPortal extends StatefulWidget {
   final WidgetBuilder portalBuilder;
   final bool visible;
   final TpAnchorBase anchor;
+  final VoidCallback? onHidden;
   final Duration transitionDuration;
   final Curve transitionCurve;
 
@@ -113,6 +115,7 @@ class _TpPortalState extends State<TpPortal>
   void _hide() {
     if (overlayPortalController.isShowing) {
       overlayPortalController.hide();
+      widget.onHidden?.call();
     }
   }
 
