@@ -52,6 +52,28 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets('trailingLabel sits on the same line as the label', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        TpActionMenuPanel(
+          children: [
+            TpActionMenuItem(
+              label: 'GLM-5.3',
+              trailingLabel: 'x0.69 credits',
+              onTap: () {},
+            ),
+          ],
+        ),
+      ),
+    );
+    final labelCenter = tester.getCenter(find.text('GLM-5.3'));
+    final trailingCenter = tester.getCenter(find.text('x0.69 credits'));
+    expect(labelCenter.dy, moreOrLessEquals(trailingCenter.dy));
+    expect(trailingCenter.dx, greaterThan(labelCenter.dx));
+  });
+
   testWidgets('tall panel scrolls instead of overflowing', (tester) async {
     // Regression: GitGraphRefsMenu stacks several scroll sections; the panel
     // Column sized rows at natural height and overflowed the popover's
