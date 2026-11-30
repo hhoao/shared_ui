@@ -69,6 +69,7 @@ abstract final class TpActionMenuMetrics {
   static const double panelPaddingBottom = 12;
   static const double dividerVerticalPadding = 8;
   static const double itemGap = 4;
+  static const double trailingSubtitleGap = 16;
   static const BorderRadius panelRadius = BorderRadius.all(Radius.circular(8));
 
   static EdgeInsets get panelPadding => const EdgeInsets.fromLTRB(
@@ -194,7 +195,7 @@ class TpActionMenuItem extends StatefulWidget {
     required this.label,
     this.subtitle,
     this.subtitleSuffix,
-    this.compactSubtitleSuffix = false,
+    this.trailingSubtitle,
     this.trailing,
     this.trailingLabel,
     this.onTap,
@@ -214,9 +215,9 @@ class TpActionMenuItem extends StatefulWidget {
   /// Muted suffix on the same line as [label] (e.g. machine name).
   final String? subtitleSuffix;
 
-  /// Renders [subtitleSuffix] in the same small muted style as
-  /// [trailingLabel] (used for tag-style model metadata).
-  final bool compactSubtitleSuffix;
+  /// Compact muted text right-aligned before [trailingLabel] on the same line
+  /// as [label] (e.g. model capability tags).
+  final String? trailingSubtitle;
   final Widget? trailing;
 
   /// Muted smaller text pinned to the row's trailing edge (e.g. a credit
@@ -259,9 +260,7 @@ class _TpActionMenuItemState extends State<TpActionMenuItem> {
     final fg = baseFg.withValues(alpha: widget.enabled ? 1 : 0.35);
     final labelStyle = styles.mdSnugColored(fg);
     final mutedFg = fg.withValues(alpha: widget.enabled ? 0.45 : 0.35);
-    final suffixStyle = widget.compactSubtitleSuffix
-        ? styles.xsColored(mutedFg)
-        : styles.mdSnugColored(mutedFg);
+    final suffixStyle = styles.mdSnugColored(mutedFg);
 
     Widget row = Shortcuts(
       shortcuts: const {
@@ -327,7 +326,37 @@ class _TpActionMenuItemState extends State<TpActionMenuItem> {
                       SizedBox(width: TpActionMenuMetrics.iconGap),
                     ],
                     Expanded(
-                      child: widget.subtitleSuffix != null
+                      child: widget.trailingSubtitle != null
+                          ? Row(
+                              children: [
+                                Expanded(
+                                  flex: 3,
+                                  child: Text(
+                                    widget.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: false,
+                                    style: labelStyle,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width:
+                                      TpActionMenuMetrics.trailingSubtitleGap,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    widget.trailingSubtitle!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: false,
+                                    textAlign: TextAlign.end,
+                                    style: styles.xsColored(mutedFg),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : widget.subtitleSuffix != null
                           ? Row(
                               children: [
                                 Flexible(
@@ -360,11 +389,7 @@ class _TpActionMenuItemState extends State<TpActionMenuItem> {
                                   softWrap: false,
                                   style: labelStyle,
                                 ),
-                                if (widget.subtitle != null)
-                                  DefaultTextStyle.merge(
-                                    style: styles.xsColored(mutedFg),
-                                    child: widget.subtitle!,
-                                  ),
+                                if (widget.subtitle != null) widget.subtitle!,
                               ],
                             ),
                     ),
@@ -536,6 +561,7 @@ class TpActionMenuIconAnchor extends StatefulWidget {
     required this.buildMenuChildren,
     this.onOpen,
     this.onClose,
+    this.onClosed,
     this.size = TpIconButton.kDefaultSize,
     this.minWidth = TpActionMenuMetrics.minWidth,
     this.anchor,
@@ -554,6 +580,7 @@ class TpActionMenuIconAnchor extends StatefulWidget {
   buildMenuChildren;
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
+  final VoidCallback? onClosed;
   final double size;
   final double minWidth;
   final TpAnchorBase? anchor;
@@ -604,6 +631,7 @@ class _TpActionMenuIconAnchorState extends State<TpActionMenuIconAnchor> {
       decoration: TpActionMenuMetrics.panelDecoration(context),
       padding: TpActionMenuMetrics.panelPadding,
       capHeightToAnchorSide: true,
+      onClosed: widget.onClosed,
       popover: (ctx) => TpActionMenuPanel(
         minWidth: widget.minWidth,
         menuAnchorShell: true,
@@ -690,7 +718,7 @@ class TpActionMenuSpec {
       label = null,
       subtitle = null,
       subtitleSuffix = null,
-      compactSubtitleSuffix = false,
+      trailingSubtitle = null,
       trailing = null,
       trailingLabel = null,
       destructive = false,
@@ -712,7 +740,7 @@ class TpActionMenuSpec {
     required this.label,
     this.subtitle,
     this.subtitleSuffix,
-    this.compactSubtitleSuffix = false,
+    this.trailingSubtitle,
     this.trailing,
     this.trailingLabel,
     this.destructive = false,
@@ -735,7 +763,7 @@ class TpActionMenuSpec {
     required this.label,
     this.subtitle,
     this.subtitleSuffix,
-    this.compactSubtitleSuffix = false,
+    this.trailingSubtitle,
     this.trailingLabel,
     this.selected = false,
     this.enabled = true,
@@ -762,7 +790,7 @@ class TpActionMenuSpec {
        label = null,
        subtitle = null,
        subtitleSuffix = null,
-       compactSubtitleSuffix = false,
+       trailingSubtitle = null,
        trailing = null,
        trailingLabel = null,
        destructive = false,
@@ -783,7 +811,7 @@ class TpActionMenuSpec {
   final String? label;
   final Widget? subtitle;
   final String? subtitleSuffix;
-  final bool compactSubtitleSuffix;
+  final String? trailingSubtitle;
   final Widget? trailing;
   final String? trailingLabel;
   final bool destructive;
@@ -1000,7 +1028,10 @@ class _TpActionMenuSubmenuPanelState extends State<_TpActionMenuSubmenuPanel> {
                                 context: context,
                                 specs: visible,
                                 menuController: widget.rootMenuController,
-                                onSelect: widget.onSelect,
+                                onSelect: (value) {
+                                  widget.onDismiss();
+                                  widget.onSelect(value);
+                                },
                               ),
                       ),
                     ),
@@ -1227,7 +1258,7 @@ class _TpActionMenuSubmenuItemState extends State<TpActionMenuSubmenuItem> {
               label: spec.label ?? '',
               subtitle: spec.subtitle,
               subtitleSuffix: spec.subtitleSuffix,
-              compactSubtitleSuffix: spec.compactSubtitleSuffix,
+              trailingSubtitle: spec.trailingSubtitle,
               trailingLabel: spec.trailingLabel,
               enabled: spec.enabled,
               highlighted: _popover.isOpen,
@@ -1275,7 +1306,7 @@ Widget _specToMenuItem({
     label: spec.label ?? '',
     subtitle: spec.subtitle,
     subtitleSuffix: spec.subtitleSuffix,
-    compactSubtitleSuffix: spec.compactSubtitleSuffix,
+    trailingSubtitle: spec.trailingSubtitle,
     trailing: trailing,
     trailingLabel: spec.trailingLabel,
     destructive: spec.destructive,

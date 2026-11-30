@@ -74,6 +74,32 @@ void main() {
     expect(trailingCenter.dx, greaterThan(labelCenter.dx));
   });
 
+  testWidgets('trailingSubtitle sits on the label line before trailingLabel', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        TpActionMenuPanel(
+          children: [
+            TpActionMenuItem(
+              label: 'Qwen3.8-Max',
+              trailingSubtitle: 'Reasoning · Vision · New',
+              trailingLabel: '0.50x Credit',
+              onTap: () {},
+            ),
+          ],
+        ),
+      ),
+    );
+    final labelCenter = tester.getCenter(find.text('Qwen3.8-Max'));
+    final tagsCenter = tester.getCenter(find.text('Reasoning · Vision · New'));
+    final creditCenter = tester.getCenter(find.text('0.50x Credit'));
+    expect(labelCenter.dy, moreOrLessEquals(tagsCenter.dy));
+    expect(tagsCenter.dy, moreOrLessEquals(creditCenter.dy));
+    expect(labelCenter.dx, lessThan(tagsCenter.dx));
+    expect(tagsCenter.dx, lessThan(creditCenter.dx));
+  });
+
   testWidgets('tall panel scrolls instead of overflowing', (tester) async {
     // Regression: GitGraphRefsMenu stacks several scroll sections; the panel
     // Column sized rows at natural height and overflowed the popover's
