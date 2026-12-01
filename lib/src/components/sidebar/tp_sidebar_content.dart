@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Scrollable middle slot inside [TpSidebar]. Use inside a [Column] with
 /// [TpSidebarHeader] / [TpSidebarFooter].

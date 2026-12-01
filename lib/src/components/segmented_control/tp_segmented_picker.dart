@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../select/tp_compact_select.dart';
 import 'tp_segmented_control.dart';

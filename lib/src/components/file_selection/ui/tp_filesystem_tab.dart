@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../theme/tp_text_styles.dart';
 import '../../empty_state/tp_empty_state.dart';

@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_ui/src/toast/engine/src/built_in/widget/common/close_button.dart';
 import 'package:shared_ui/src/toast/engine/src/utils/toast_theme_utils.dart';
 import 'package:shared_ui/src/toast/engine/toastification.dart';

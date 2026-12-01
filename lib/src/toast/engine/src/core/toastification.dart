@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:shared_ui/src/toast/engine/src/built_in/built_in_builder.dart';
 import 'package:shared_ui/src/toast/engine/src/core/toastification_manager.dart';

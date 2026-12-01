@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_ui/src/toast/engine/src/utils/constants_values.dart';
 
 /// Defines the visual and behavioral characteristics of built-in toast notifications.

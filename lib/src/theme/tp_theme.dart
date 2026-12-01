@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'tp_theme_data.dart';
 import 'tokens/tp_control_metrics.dart';

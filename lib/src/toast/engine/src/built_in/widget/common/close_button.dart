@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_ui/src/toast/engine/src/utils/toast_theme_utils.dart';
 
 import '../../../../../../components/hover/tp_hover.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Which edge the sidebar docks to.
 enum TpSidebarSide { left, right }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Background and foreground colors for one inline token chip.
 typedef TpTokenPalette = ({Color background, Color foreground});

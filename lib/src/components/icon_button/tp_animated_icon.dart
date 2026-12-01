@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Icon that can spin: continuously while [loading], or one turn per
 /// [TpAnimatedIconState.spinOnce] call.

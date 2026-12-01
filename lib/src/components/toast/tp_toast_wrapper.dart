@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../toast/engine/toastification.dart';
 import 'tp_toast_config.dart';

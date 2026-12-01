@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../theme/tp_theme.dart';
 import 'tp_sidebar_icon_collapse.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A label that ellipsizes at [maxLines] and, only when the text actually
 /// overflows its bounds, reveals the full content in a platform-adaptive

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Single selectable row in a select menu.
 class TpSelectMenuItemButton extends StatefulWidget {

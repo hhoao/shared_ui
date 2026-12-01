@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Angular size (radians) of each of the two symmetric gaps in the app's
 /// buffering ring (~25° each). The ring is drawn as two opposing arcs.
