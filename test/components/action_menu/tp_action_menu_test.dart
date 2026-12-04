@@ -819,5 +819,36 @@ void main() {
       expect(find.text('model-0'), findsNothing);
       expect(find.text('Plain'), findsOneWidget);
     });
+
+    testWidgets('closeOnTap: false keeps the menu open after a leaf tap', (
+      tester,
+    ) async {
+      final picked = <Object?>[];
+      await pumpHost(
+        tester,
+        [
+          TpActionMenuSpec.submenu(
+            value: 'branch',
+            label: 'Branch',
+            icon: Icons.folder,
+            children: [
+              TpActionMenuSpec.item(
+                value: 'keep',
+                label: 'Keep open',
+                icon: Icons.refresh,
+                closeOnTap: false,
+              ),
+            ],
+          ),
+        ],
+        onSelected: picked.add,
+      );
+      await tester.tap(find.text('Branch'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keep open'));
+      await tester.pumpAndSettle();
+      expect(picked, ['keep']);
+      expect(find.text('Keep open'), findsOneWidget);
+    });
   });
 }

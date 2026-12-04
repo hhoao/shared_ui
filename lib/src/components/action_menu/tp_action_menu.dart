@@ -203,6 +203,7 @@ class TpActionMenuItem extends StatefulWidget {
     this.enabled = true,
     this.highlighted = false,
     this.menuController,
+    this.closeOnTap = true,
     this.tooltip,
     this.tooltipPlacement = TpTooltipPlacement.below,
   });
@@ -228,6 +229,10 @@ class TpActionMenuItem extends StatefulWidget {
   final bool enabled;
   final bool highlighted;
   final TpActionMenuController? menuController;
+
+  /// Whether tapping the row closes [menuController]. Defaults to true; set
+  /// false for rows that should keep the menu open after acting.
+  final bool closeOnTap;
   final String? tooltip;
   final TpTooltipPlacement tooltipPlacement;
 
@@ -241,7 +246,7 @@ class _TpActionMenuItemState extends State<TpActionMenuItem> {
   void _handleTap() {
     if (!widget.enabled || widget.onTap == null) return;
     widget.onTap!();
-    widget.menuController?.close();
+    if (widget.closeOnTap) widget.menuController?.close();
   }
 
   @override
@@ -731,7 +736,8 @@ class TpActionMenuSpec {
       searchable = false,
       onOpen = null,
       scrollChildren = null,
-      maxHeight = null;
+      maxHeight = null,
+      closeOnTap = true;
 
   const TpActionMenuSpec.item({
     this.value,
@@ -749,6 +755,7 @@ class TpActionMenuSpec {
     this.onAction,
     this.tooltip,
     this.tooltipPlacement = TpTooltipPlacement.below,
+    this.closeOnTap = true,
   }) : isDivider = false,
        children = null,
        searchable = false,
@@ -777,7 +784,8 @@ class TpActionMenuSpec {
        tooltip = null,
        tooltipPlacement = TpTooltipPlacement.below,
        scrollChildren = null,
-       maxHeight = null;
+       maxHeight = null,
+       closeOnTap = true;
 
   /// A group of rows rendered as a fixed-height scrollable block within a menu.
   const TpActionMenuSpec.scroll({
@@ -802,7 +810,8 @@ class TpActionMenuSpec {
        children = null,
        searchable = false,
        onOpen = null,
-       scrollChildren = children;
+       scrollChildren = children,
+       closeOnTap = true;
 
   final bool isDivider;
   final Object? value;
@@ -820,6 +829,10 @@ class TpActionMenuSpec {
   final VoidCallback? onAction;
   final String? tooltip;
   final TpTooltipPlacement tooltipPlacement;
+
+  /// Whether tapping this item closes the menu. Defaults to true; set false
+  /// for rows that should keep the menu open after acting (e.g. a refresh).
+  final bool closeOnTap;
 
   /// Non-null for [TpActionMenuSpec.submenu].
   final List<TpActionMenuSpec>? children;
@@ -845,6 +858,7 @@ List<Widget> buildTpActionMenuChildren({
   required List<TpActionMenuSpec> specs,
   required TpActionMenuController menuController,
   required ValueChanged<Object?> onSelect,
+  void Function(TpActionMenuSpec spec)? onActivated,
 }) {
   final coordinator = TpActionMenuSubmenuCoordinator();
   return [
@@ -856,6 +870,7 @@ List<Widget> buildTpActionMenuChildren({
           spec: specs[i],
           menuController: menuController,
           onSelect: onSelect,
+          onActivated: onActivated,
         )
       else if (specs[i].isSubmenu)
         TpActionMenuSubmenuItem(
@@ -871,6 +886,7 @@ List<Widget> buildTpActionMenuChildren({
           spec: specs[i],
           menuController: menuController,
           onSelect: onSelect,
+          onActivated: onActivated,
         ),
   ];
 }
@@ -882,11 +898,13 @@ class _TpActionMenuScrollBlock extends StatelessWidget {
     required this.spec,
     required this.menuController,
     required this.onSelect,
+    this.onActivated,
   });
 
   final TpActionMenuSpec spec;
   final TpActionMenuController menuController;
   final ValueChanged<Object?> onSelect;
+  final void Function(TpActionMenuSpec spec)? onActivated;
 
   @override
   Widget build(BuildContext context) {
@@ -902,6 +920,7 @@ class _TpActionMenuScrollBlock extends StatelessWidget {
             specs: spec.scrollChildren!,
             menuController: menuController,
             onSelect: onSelect,
+            onActivated: onActivated,
           ),
         ),
       ),
@@ -1028,9 +1047,9 @@ class _TpActionMenuSubmenuPanelState extends State<_TpActionMenuSubmenuPanel> {
                                 context: context,
                                 specs: visible,
                                 menuController: widget.rootMenuController,
-                                onSelect: (value) {
-                                  widget.onDismiss();
-                                  widget.onSelect(value);
+                                onSelect: widget.onSelect,
+                                onActivated: (spec) {
+                                  if (spec.closeOnTap) widget.onDismiss();
                                 },
                               ),
                       ),
@@ -1278,6 +1297,7 @@ Widget _specToMenuItem({
   TpActionMenuController? menuController,
   ValueChanged<Object?>? onSelect,
   void Function(Object? value)? onChosen,
+  void Function(TpActionMenuSpec spec)? onActivated,
 }) {
   final trailing = spec.selected
       ? Icon(
@@ -1296,7 +1316,8 @@ Widget _specToMenuItem({
       spec.onAction?.call();
       onChosen?.call(spec.value);
       onSelect?.call(spec.value);
-      menuController?.close();
+      onActivated?.call(spec);
+      if (spec.closeOnTap) menuController?.close();
     };
   }
 
@@ -1314,6 +1335,7 @@ Widget _specToMenuItem({
     tooltip: spec.tooltip,
     tooltipPlacement: spec.tooltipPlacement,
     menuController: menuController,
+    closeOnTap: spec.closeOnTap,
     onTap: onTap,
   );
 }
