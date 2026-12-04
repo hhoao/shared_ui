@@ -850,5 +850,27 @@ void main() {
       expect(picked, ['keep']);
       expect(find.text('Keep open'), findsOneWidget);
     });
+
+    testWidgets('closeOnTap: false on a root leaf keeps the menu open', (
+      tester,
+    ) async {
+      final picked = <Object?>[];
+      await pumpHost(
+        tester,
+        [
+          TpActionMenuSpec.item(
+            value: 'root-keep',
+            label: 'Root keep',
+            icon: Icons.refresh,
+            closeOnTap: false,
+          ),
+        ],
+        onSelected: picked.add,
+      );
+      await tester.tap(find.text('Root keep'));
+      await tester.pumpAndSettle();
+      expect(picked, ['root-keep']);
+      expect(find.text('Root keep'), findsOneWidget);
+    });
   });
 }
