@@ -1315,8 +1315,10 @@ Widget _specToMenuItem({
     onTap = () {
       spec.onAction?.call();
       onChosen?.call(spec.value);
-      onSelect?.call(spec.value);
+      // Dismiss the submenu panel (and restore its captured focus) before the
+      // selection handler runs, matching the pre-closeOnTap ordering.
       onActivated?.call(spec);
+      onSelect?.call(spec.value);
       if (spec.closeOnTap) menuController?.close();
     };
   }
